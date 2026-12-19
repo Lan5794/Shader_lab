@@ -10,6 +10,14 @@
 - floor：把0~1量化到0/1/2档
 - normalize(x)：将向量x归一化
 
+## Code
+
+float NdotL=dot(normalize(N),normalize(L));
+float h=NdotL*0.5+0.5;
+float b=floor(h*3.0)*0.5;
+return lerp(ShadowColor,LitColor,saturate(b));
+
+
 ## 改进
 
 - 档数、分界写死（无 Bias / Bands 参数）
