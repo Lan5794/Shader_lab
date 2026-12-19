@@ -18,6 +18,13 @@
 - 自发光*4：触发Bloom
 - 噪声贴图采样（Texture Sample 的 R 通道）
 
+## Code
+
+float d=Noise-Disslove;
+clip(d);
+float e=1.0-saturate(d*25.0);
+return BaseColor+float3(1.0,0.4,0.08)*e*8.0;
+
 ## 待改进
 
 - 边缘光不是渐变
